@@ -9,5 +9,5 @@
   "description": "EVENT: HARMONIC LENSES \u2014 deep scanner (oaDeepScanner), chroma extraction, beat mapping & real-time music chart analyzer.",
   "topic": "APK.audio/Gui/Display/Lenses",
   "autostart": false,
-  "app": "APK:Softapps/AUDIO.Lenses/index.html"
+  "app": "APK:Softapps/AUDIO/AUDIO.Lenses/index.html"
 }
