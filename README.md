@@ -70,4 +70,4 @@ What this repo actually does, and where:
 4. **Refusal over fabrication.** The scanner returns `null` for what it could not measure and the view draws an absence as an absence; `lyrics` is always empty because nothing reads speech. Where: the headers of `AUDIO.Sampler/libControl/MusicChart/oaDeepScanner.js` and `LensesView.jsx`. A property of the Sampler's code, not of this repo.
 
 Where the doctrine in `Documentation/🏛Philosophy/Soft Apps/` says otherwise, the code above is what
-runs; the differences are listed in `Documentation/Issues/KNOWN_ISSUES.md`.
+runs; the differences are listed in `Documentation/🔍Audits/KNOWN_ISSUES.md`.
