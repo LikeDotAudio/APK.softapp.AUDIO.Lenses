@@ -8,7 +8,7 @@
 ## 🧩 Architectural Role
 * **Family**: AUDIO softapp (stub) — `PODS/POD.THIN/Softapps/AUDIO/`
 * **Category**: Analysis / inspection
-* **Pipeline Stage**: `03` — `place_app()` takes the leading digits of `subGroup` (`"3 · Inspect"`), and `03` in `OS/system/pipeline.json` is *Task*, not an inspection stage. The filing follows from the manifest; see Known Issues.
+* **Pipeline Stage**: `10` (*Device Under Test*), declared by `"stage": "10"` in `display.json` like the rest of the Scanalyzer group. `place_app()` reads `stage` before `subGroup`, so `"3 · Inspect"` only orders the app inside the group and is no longer read as stage `03` (*Task*).
 
 ---
 
@@ -18,7 +18,7 @@ This repository is a standalone git repo, registered as a submodule of the APK.a
 
 * `index.html` — `Lenses.Like.Audio — Harmonic Lenses & DeepScan`: a header and an empty `#app-viewport`. No script, no network, no MQTT.
 * `display.json` — how the app files itself in the menu (`id` `Lenses`, group `Scanalyzer`,
-  subGroup `3 · Inspect`).
+  subGroup `3 · Inspect`, stage `10`).
 * `Documentation/` — these notes.
 
 There is nothing to build, no config file, no port and no test suite in this repo.
@@ -63,7 +63,8 @@ What this repo actually does, and where:
    the reason given by PLAN-3324.01 when the copies here were deleted.
 2. **A folder declares itself.** `display.json` sits beside `index.html`, and that is the whole
    registration: `WEB.OsApi/SRC/server.py` (`walk_project()` → `place_app()`) finds `index.html`,
-   takes `name`, `icon` and `description` from the manifest, and files the stage from `subGroup`.
+   takes `name`, `icon` and `description` from the manifest, and files the stage from `stage`
+   (falling back to the digits of `subGroup` only when `stage` is absent).
    No code in the OS changes to add or remove this app.
 3. **A placeholder says it is a placeholder.** The page draws a title and an empty viewport and
    claims nothing on the bus — no topic is published, no port is opened (`index.html`).
