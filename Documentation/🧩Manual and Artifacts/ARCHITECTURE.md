@@ -5,7 +5,7 @@ How to use this entry, and how it works.
 ## Using it
 * **Open it**: the Launch Pad tile *Harmonic Lenses & DeepScan*. It opens AUDIO.Sampler at its deep link `APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/lenses`, on that view.
 * **To change the tile**: edit `display.json`, then regenerate the snapshot
-  (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`).
+  (`python3 PODS/POD.THIN/WEB.OsApi/SRC/build_os_manifests.py`).
 * **To change the harmonic lens view and the DeepScan scanner**: work in AUDIO.Sampler (`libControl/MusicChart/`) and run its `./build.sh`.
 
 ## What is in this repository
