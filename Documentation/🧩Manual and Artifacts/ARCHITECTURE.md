@@ -1,31 +1,46 @@
 # Architecture — AUDIO.Lenses
 
-## Use it
+How to use this entry, and how it works.
 
-Open it from the APK.audio menu (*Harmonic Lenses & DeepScan*, group Scanalyzer), or open `index.html` in a
-browser. It draws a header over an empty viewport. The working lens view is `AUDIO.Sampler`'s `LensesView`,
-reached from the Sampler.
+## Using it
+* **Open it**: the Launch Pad tile *Harmonic Lenses & DeepScan*. It opens AUDIO.Sampler (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`) in a window; inside it, look for the music chart overlay (LensesView) on a loaded sample.
+* **To change the tile**: edit `display.json`, then regenerate the snapshot
+  (`python3 PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/build_os_manifests.py`).
+* **To change the harmonic lens view and the DeepScan scanner**: work in AUDIO.Sampler (`libControl/MusicChart/`) and run its `./build.sh`.
 
-## How it works
+## What is in this repository
 
-**The page.** `index.html` is static HTML with inline styles: a header (`🔬` and the app's name) over an
-empty `<main id="app-viewport">`. It has no `<script>`, so it neither subscribes nor publishes on the bus,
-opens no port and reads no config.
+| File | What it is | Read by |
+|---|---|---|
+| `display.json` | `name`, `icon`, `group`, `subGroup`, `stage`, `description`, and `app` — the Sampler's page as a portal path | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` |
+| `README.md` | The front door | people |
+| `Documentation/` | This wiki | — |
 
-**The manifest.** `display.json` is read by the OsApi's project walker
-(`PODS/POD.THIN/WEB.OsApi/SRC/server.py`, `walk_project()` / `place_app()`), which writes the result to
-`PODS/POD.THIN/OS/system/project-apps.json`. Of its keys, `name`, `icon`, `description`, `stage` (`10`),
-`subGroup` (only the stage fallback, here an ordering label) and `group` (for the role default) are read.
-`id`, `kind`, `class`, `app`, `autostart` and `topic` (`APK.audio/Gui/Display/Lenses`) are inert in this tree;
-nothing publishes on that topic.
+There is no page. `walk_project()` finds no `index.html`, takes the folder's own `display.json` as declared, and ends the
+chain there as a `folder` tile; `place_app()` copies the portal-path `app` onto it, and
+`OS.mountProjectApp` frames `OS.projectAppUrl(app)` — the Sampler page — instead of showing a folder.
+Every key in `display.json` is one the walker reads; the inert `id`, `kind`, `class`, `autostart`, `entry`, `tech` and
+`topic` keys were dropped on 2026-10-30.
 
-**The real component.** `AUDIO.Sampler/libControl/MusicChart/` (`LensesView.jsx`, `MusicChartOverlay.jsx`,
-`oaDeepScanner.js`, `oaScanMeasure.js`, `oaWithoutContainer.js`), compiled into `AUDIO.Sampler/dist/app.js` by
-`AUDIO.Sampler/build.mjs`; its tests are `AUDIO.Sampler/test/lenses.test.mjs` and `deepscan.test.mjs`.
+## Check it
+Run the walker over the tree and look at this tile (from the monorepo root):
 
-| File | What |
-|---|---|
-| `index.html` | the placeholder page |
-| `display.json` | the menu registration |
-| `README.md` | the front door |
-| `Documentation/` | this wiki |
+```sh
+python3 - <<'EOF'
+import importlib.util, sys
+p = 'PODS/POD.THIN/WEB.OsApi/SRC/server.py'; sys.path.insert(0, 'PODS/POD.THIN/WEB.OsApi/SRC')
+s = importlib.util.spec_from_file_location('s', p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+def walk(n):
+    if n.get('path', '').endswith('/AUDIO.Lenses'): print(n)
+    for c in n.get('children', []): walk(c)
+for root in m.project_apps()['roots']: walk(root)
+EOF
+```
+
+It must print one node with `"tech": "folder"` and `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, and
+`PODS/POD.THIN/Softapps/AUDIO/AUDIO.Sampler/index.html` must exist.
+
+## History that explains the shape
+* PLAN-3324.01 (2026-09-26) removed the `src/` copies of Sampler components that once sat here: a copy nothing loads drifts.
+* 2026-10-30 (architecture audit): the placeholder `index.html` went — it was a dead end with its own palette copy and a
+  sibling-path link. It is at commit `4ab64d8`.

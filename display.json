@@ -1,15 +1,9 @@
 {
-  "id": "Lenses",
   "name": "Harmonic Lenses & DeepScan",
   "icon": "🔬",
   "group": "Scanalyzer",
   "subGroup": "3 · Inspect",
   "stage": "10",
-  "kind": "web",
-  "class": "execution",
-  "description": "EVENT: HARMONIC LENSES — PLACEHOLDER: no interface or engine in this repo yet, and its page says so. The harmonic scanner runs today inside AUDIO.Sampler (AUDIO.Sampler/libControl/MusicChart/oaDeepScanner.js).",
-  "autostart": false,
-  "app": "APK:Softapps/AUDIO/AUDIO.Lenses/index.html",
-  "entry": "index.html",
-  "tech": "web"
+  "description": "EVENT: HARMONIC LENSES — a pointer: this tile opens AUDIO.Sampler, the home of the harmonic lens view and the DeepScan scanner (look for the music chart overlay (LensesView) on a loaded sample). Nothing is built in this repo.",
+  "app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"
 }
