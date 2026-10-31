@@ -4,6 +4,6 @@
   "group": "Scanalyzer",
   "subGroup": "3 · Inspect",
   "stage": "10",
-  "description": "EVENT: HARMONIC LENSES — a pointer: this tile opens AUDIO.Sampler, the home of the harmonic lens view and the DeepScan scanner (look for the music chart overlay (LensesView) on a loaded sample). Nothing is built in this repo.",
-  "app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"
+  "description": "EVENT: HARMONIC LENSES — a pointer: this tile opens AUDIO.Sampler, the home of the harmonic lens view and the DeepScan scanner (it opens on #/lenses) on a loaded sample). Nothing is built in this repo.",
+  "app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/lenses"
 }

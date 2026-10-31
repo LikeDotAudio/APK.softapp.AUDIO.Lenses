@@ -8,12 +8,12 @@
 ## 🧩 Architectural Role
 * **Family**: AUDIO — `PODS/POD.THIN/Softapps/AUDIO/`
 * **Launch Pad**: group `Scanalyzer`, sub-group `3 · Inspect`, stage `10` (`display.json`).
-* **The tile**: `display.json` says `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, a portal address. `place_app()` in
+* **The tile**: `display.json` says `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/lenses"`, a portal address with the Sampler's deep link. `place_app()` in
   `PODS/POD.THIN/WEB.OsApi/SRC/server.py` carries a portal-path `app` onto the tile, and the Launch Pad frames it
   (`OS.projectAppUrl`, `OS/Apps/Project/mount-project-app/`). It is the same pointer form `AUDIO.reader` uses; a folder that
   points at an OS **window** says `"route"` instead (`HARDWARE.Bluetooth`), or has no manifest and is named by the OS
   display's `"launcher"` (`CAPTURE.Extractor`, `HARDWARE.BareMetal`). The Sampler has no OS window, so the page address is the stable
-  name for it. Inside the Sampler, look for the music chart overlay (LensesView) on a loaded sample.
+  name for it. The `#/lenses` fragment is one of the Sampler's declared deep links (`exports.json` `bundles.app.deepLinks`, `libControl/App/oaDeepLink.js`, AUDIO.Sampler `d7d879b`), so the tile opens that view.
 
 Until 2026-10-30 this folder carried an `index.html`: a placeholder page ("Not built here yet") with its own copy of the palette tokens and a sibling link `../AUDIO.Sampler/`.
 The 2026-10-30 architecture audit replaced it with this pointer. The page is at commit `4ab64d8` (`git show 4ab64d8:index.html`);

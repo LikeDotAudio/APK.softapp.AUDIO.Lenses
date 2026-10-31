@@ -11,7 +11,7 @@ How it is built, tested and shipped, and where it lands.
 | Bench image | `PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile` copies `PODS/POD.THIN/Softapps` into `/srv/www/Softapps`; Storage-Portal (:8080) proxies `/APK:Softapps/` to it (PLAN-3421.01). Rebuild with `up-stack.sh WEB.Frontend-Assets`. | no |
 | Menu | `WEB.OsApi` walks the checkout into `OS/system/project-apps.json` (`build_os_manifests.py` writes the static snapshot). | when the OsApi rewalks |
 
-**Part of**: the APK:OS Launch Pad — this tile opens AUDIO.Sampler (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html`).
+**Part of**: the APK:OS Launch Pad — this tile opens AUDIO.Sampler on its `#/lenses` view (`APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/lenses`).
 
 ## Delivered from the 2026-10-30 audit
 - **The tile is a pointer into AUDIO.Sampler** — `index.html` removed (it was a dead-end placeholder; recoverable at `4ab64d8`); `display.json` now says `"app": "APK:Softapps/AUDIO/AUDIO.Sampler/index.html"`, which `place_app()` carries and the Launch Pad frames (`OS.projectAppUrl`) — the AUDIO.reader pointer form; the walker convention for OS windows (`launcher` / `route`) does not apply because the Sampler has no OS window. Part of the APK:OS Launch Pad. Verified by running WEB.OsApi's `project_apps()`: the tile is a `folder` node with that `app`, and `AUDIO.Sampler/index.html` exists. Moving the code here was not chosen (PRINCIPLES, "Kept by design").
@@ -19,3 +19,4 @@ How it is built, tested and shipped, and where it lands.
 - **No local palette** — the inline Tier-1/Tier-2 token block and the `rgb(244, 144, 44)` accent went with `index.html`; with no page there is nothing to theme, so the shared `/FrontEnd/shared/apk-palette.css` (W09) is not needed here. Also closes this repo's SDK-audit WS-07 card.
 - **`display.json` holds only keys the walker reads** — dropped `id`, `kind`, `class`, `autostart`, `entry`, `tech` (and `topic` where it was still claimed); kept `name`, `icon`, `group`, `subGroup`, `stage`, `description`, `app`. Verified with the walker run.
 - **Kept by design: two tiles, one app** — this tile sits where people look for the feature and opens the one Sampler page; nothing is copied (PRINCIPLES).
+- **The tile opens the feature, not just the Sampler** — was "kept by design: no deep link yet"; AUDIO.Sampler `d7d879b` added deep links, so `display.json` `app` is now `APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/lenses` (declared in the Sampler's `exports.json` `bundles.app.deepLinks`). Verified with WEB.OsApi `project_apps()`: the tile carries that `app`; `OS.webAppEntry` keeps the fragment as the URL suffix.
