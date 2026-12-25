@@ -1,0 +1,24 @@
+# Contracts — AUDIO.Lenses
+
+This repository keeps one file that a program reads: `display.json`.
+
+## `display.json`
+| Key | Value | Kept at | Read by |
+|---|---|---|---|
+| `name` | `Harmonic Lenses & DeepScan` | `display.json:2` | the application list |
+| `icon` | `🔬` | `display.json:3` | the tile |
+| `group` / `subGroup` | `Scanalyzer` / `3 · Inspect` | `display.json:4` | placement of the tile |
+| `stage` | `10` | `display.json:6` | pipeline stage |
+| `description` | text of the tile | `display.json:7` | the tile |
+| `app` | `APK:Softapps/AUDIO/AUDIO.Sampler/index.html#/lenses` | `display.json:8` | `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py:118` and `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py:113` |
+
+## The address this tile depends on
+| Contract | Kept at |
+|---|---|
+| Deep link `#/lenses` is in `OA_DEEP_LINKS` | `AUDIO.Sampler/libControl/App/oaDeepLink.js:32` |
+| `oaParseDeepLink(hash)` reads the view name | `AUDIO.Sampler/libControl/App/oaDeepLink.js:47` |
+| `oaApplyDeepLink(hash)` raises the view | `AUDIO.Sampler/libControl/App/oaDeepLink.js:55` |
+
+A renamed deep link key breaks this tile. The test `AUDIO.Sampler/test/deeplink.test.mjs` guards the list.
+
+This repository has no topics, routes, ports, environment variables or exported functions.

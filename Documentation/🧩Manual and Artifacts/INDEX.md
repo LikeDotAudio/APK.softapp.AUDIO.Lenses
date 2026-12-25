@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — AUDIO.Lenses |
 | [INTERFACES.md](INTERFACES.md) | APK.softapp.AUDIO.Lenses — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | Harmonic Lenses & DeepScan — user manual |
 | [SMOKE.md](SMOKE.md) | Smoke test — AUDIO.Lenses |
 <!-- /wiki:index -->
