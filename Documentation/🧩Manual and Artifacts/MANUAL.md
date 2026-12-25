@@ -25,7 +25,7 @@ To open the view without the Launch Pad, open this address on the portal:
 ## The screen
 ![Harmonic Lenses & DeepScan: the page that this tile opens (AUDIO.Sampler at #/lenses)](../%F0%9F%93%B8Shots/AUDIO.Lenses-lenses.png)
 
-- The `LENSES` tab is selected.
+- The `LENSES` tab is active.
 - A box asks you to select or drop an audio track.
 - The 16 pads of the loaded kit are below the box.
 
